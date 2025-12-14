@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - My Grocery Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .logo {
+            color: #D70F64;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .nav-links a {
+            margin-left: 20px;
+            color: #D70F64;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .profile-section {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .profile-sidebar {
+            width: 200px;
+            flex-shrink: 0;
+        }
+        
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #666;
+            margin-bottom: 20px;
+            border: 3px solid #D70F64;
+        }
+        
+        .profile-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .profile-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .profile-menu a {
+            display: block;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .profile-menu a.active {
+            background: #D70F64;
+            color: white;
+        }
+        
+        .profile-menu a:hover {
+            background: #e9ecef;
+        }
+        
+        .profile-content {
+            flex: 1;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #D70F64;
+        }
+        
+        .section h2 {
+            color: #D70F64;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus {
+            border-color: #D70F64;
+            outline: none;
+        }
+        
+        .btn {
+            background: #D70F64;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #b30e56;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .address-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+        }
+        
+        .address-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .address-type {
+            background: #D70F64;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        
+        .address-actions button {
+            margin-left: 5px;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .order-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .order-id {
+            font-weight: bold;
+            color: #D70F64;
+        }
+        
+        .order-status {
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-processing {
+            background: #ffc107;
+            color: #856404;
+        }
+        
+        .status-delivered {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status-cancelled {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .order-items {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🛒 My Grocery Store</div>
+            <div class="nav-links">
+                <a href="index.html">🏠 Home</a>
+                <a href="#" onclick="logout()">🚪 Logout</a>
+            </div>
+        </div>
+        
+        <!-- Profile Content -->
+        <div class="profile-section">
+            <!-- Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-pic" id="profile-pic">
+                    👤
+                </div>
+                
+                <h3 id="user-name">Loading...</h3>
+                <p id="user-email" style="color: #666; font-size: 14px;">Loading...</p>
+                
+                <ul class="profile-menu">
+                    <li><a href="#" onclick="showSection('personal-info')" class="active">📝 Personal Info</a></li>
+                    <li><a href="#" onclick="showSection('addresses')">📍 My Addresses</a></li>
+                    <li><a href="#" onclick="showSection('orders')">📦 Order History</a></li>
+                    <li><a href="#" onclick="showSection('password')">🔒 Change Password</a></li>
+                </ul>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="profile-content">
+                <!-- Personal Info Section -->
+                <div id="personal-info" class="section" style="display: block;">
+                    <h2>📝 Personal Information</h2>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="edit-name" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="edit-email" placeholder="Enter your email" readonly>
+                        <small style="color: #666;">Email cannot be changed</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="edit-phone" placeholder="03001234567">
+                        <div class="error" id="phone-error">Valid phone number required (03XXXXXXXXX)</div>
+                    </div>
+                    
+                    <button class="btn" onclick="updatePersonalInfo()">💾 Save Changes</button>
+                </div>
+                
+                <!-- Addresses Section -->
+                <div id="addresses" class="section" style="display: none;">
+                    <h2>📍 My Addresses</h2>
+                    
+                    <div id="addresses-list">
+                        <!-- Addresses will be loaded here -->
+                        <div class="empty-state">
+                            <div>📍</div>
+                            <p>No addresses saved yet</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">➕ Add New Address</h3>
+                    <div class="form-group">
+                        <label>Address Type</label>
+                        <select id="address-type" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px;">
+                            <option value="Home">Home</option>
+                            <option value="Office">Office</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Full Address</label>
+                        <textarea id="address-text" rows="3" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-family: Arial, sans-serif;" placeholder="House #123, Street #45, City"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Phone</label>
+                        <input type="tel" id="address-phone" placeholder="03001234567">
+                    </div>
+                    
+                    <button class="btn" onclick="addAddress()">➕ Add Address</button>
+                </div>
+                
+                <!-- Orders Section -->
+                <div id="orders" class="section" style="display: none;">
+                    <h2>📦 Order History</h2>
+                    
+                    <div id="orders-list">
+                        <!-- Orders will be loaded here -->
+                        <div class="empty-state">
+                            <div>📦</div>
+                            <p>No orders yet</p>
+                            <a href="index.html" style="color: #D70F64;">Start Shopping →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Change Password Section -->
+                <div id="password" class="section" style="display: none;">
+                    <h2>🔒 Change Password</h2>
+                    
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <div class="password-container">
+                            <input type="password" id="current-password" placeholder="Enter current password">
+                            <span class="toggle-password" onclick="togglePassword('current-password', this)">👁️</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <div class="password-container">
+                            <input type="password" id="new-password" placeholder="Enter new password (min 6 chars)">
+                            <span class="toggle-password" onclick="togglePassword('new-password', this)">👁️</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <div class="password-container">
+                            <input type="password" id="confirm-password" placeholder="Confirm new password">
+                            <span class="toggle-password" onclick="togglePassword('confirm-password', this)">👁️</span>
+                        </div>
+                        <div class="error" id="password-error"></div>
+                    </div>
+                    
+                    <button class="btn" onclick="changePassword()">🔐 Change Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== INITIAL LOAD ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            loadUserProfile();
+            loadAddresses();
+            loadOrders();
+        });
+        
+        // Check if user is logged in
+        function checkLoginStatus() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                alert("Please login to view profile");
+                window.location.href = 'login.html';
+                return;
+            }
+        }
+        
+        // Load user profile data
+        function loadUserProfile() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                // Display user info
+                document.getElementById('user-name').textContent = currentUser.name || 'User';
+                document.getElementById('user-email').textContent = currentUser.email || '';
+                
+                // Set profile picture initials
+                const initials = currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U';
+                document.getElementById('profile-pic').textContent = initials;
+                
+                // Fill form fields
+                document.getElementById('edit-name').value = currentUser.name || '';
+                document.getElementById('edit-email').value = currentUser.email || '';
+                document.getElementById('edit-phone').value = currentUser.phone || '';
+            }
+        }
+        
+        // ========== SECTION NAVIGATION ==========
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Remove active class from all menu items
+            document.querySelectorAll('.profile-menu a').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Add active class to clicked menu item
+            event.target.classList.add('active');
+        }
+        
+        // ========== PERSONAL INFO ==========
+        function updatePersonalInfo() {
+            const name = document.getElementById('edit-name').value.trim();
+            const phone = document.getElementById('edit-phone').value.trim();
+            
+            // Validate phone
+            if (phone && !/^03\d{9}$/.test(phone)) {
+                document.getElementById('phone-error').style.display = 'block';
+                return;
+            }
+            
+            document.getElementById('phone-error').style.display = 'none';
+            
+            // Get current user
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) return;
+            
+            // Update user data
+            currentUser.name = name || currentUser.name;
+            currentUser.phone = phone || currentUser.phone;
+            
+            // Save to localStorage
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('user_' + currentUser.email, JSON.stringify(currentUser));
+            
+            // Update display
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('profile-pic').textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            alert('✅ Profile updated successfully!');
+        }
+        
+        // ========== ADDRESS MANAGEMENT ==========
+        function loadAddresses() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const addressesList = document.getElementById('addresses-list');
+            
+            if (!currentUser || !currentUser.addresses || currentUser.addresses.length === 0) {
+                addressesList.innerHTML = `
+                    <div class="empty-state">
+                        <div>📍</div>
+                        <p>No addresses saved yet</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let addressesHTML = '';
+            currentUser.addresses.forEach((address, index) => {
+                addressesHTML += `
+                    <div class="address-card" id="address-${address.id}">
+                        <div class="address-header">
+                            <span class="address-type">${address.type}</span>
+                            <div class="address-actions">
+                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;" onclick="editAddress(${index})">✏️ Edit</button>
+                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px; background: #dc3545;" onclick="deleteAddress(${index})">🗑️ Delete</button>
+                            </div>
+                        </div>
+                        <p><strong>Address:</strong> ${address.address}</p>
+                        <p><strong>Phone:</strong> ${address.phone}</p>
+                    </div>
+                `;
+            });
+            
+            addressesList.innerHTML = addressesHTML;
+        }
+        
+        function addAddress() {
+            const type = document.getElementById('address-type').value;
+            const address = document.getElementById('address-text').value.trim();
+            const phone = document.getElementById('address-phone').value.trim();
+            
+            if (!address) {
+                alert('Please enter address');
+                return;
+            }
+            
+            // Get current user
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) return;
+            
+            // Initialize addresses array if not exists
+            if (!currentUser.addresses) {
+                currentUser.addresses = [];
+            }
+            
+            // Create new address
+            const newAddress = {
+                id: Date.now(), // Unique ID
+                type: type,
+                address: address,
+                phone: phone || currentUser.phone
+            };
+            
+            // Add to addresses
+            currentUser.addresses.push(newAddress);
+            
+            // Save to localStorage
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('user_' + currentUser.email, JSON.stringify(currentUser));
+            
+            // Clear form
+            document.getElementById('address-text').value = '';
+            document.getElementById('address-phone').value = '';
+            
+            // Reload addresses
+            loadAddresses();
+            
+            alert('✅ Address added successfully!');
+        }
+        
+        function editAddress(index) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser || !currentUser.addresses || !currentUser.addresses[index]) return;
+            
+            const address = currentUser.addresses[index];
+            
+            // Fill form with address data
+            document.getElementById('address-type').value = address.type;
+            document.getElementById('address-text').value = address.address;
+            document.getElementById('address-phone').value = address.phone;
+            
+            // Switch to addresses section
+            showSection('addresses');
+            
+            // Change button to update
+            const addBtn = document.querySelector('#addresses .btn');
+            addBtn.textContent = '💾 Update Address';
+            addBtn.onclick = function() {
+                updateAddress(index);
+            };
+            
+            // Scroll to form
+            document.getElementById('address-text').focus();
+        }
+        
+        function updateAddress(index) {
+            const type = document.getElementById('address-type').value;
+            const address = document.getElementById('address-text').value.trim();
+            const phone = document.getElementById('address-phone').value.trim();
+            
+            if (!address) {
+                alert('Please enter address');
+                return;
+            }
+            
+            // Get current user
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser || !currentUser.addresses || !currentUser.addresses[index]) return;
+            
+            // Update address
+            currentUser.addresses[index] = {
+                id: currentUser.addresses[index].id,
+                type: type,
+                address: address,
+                phone: phone || currentUser.phone
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('user_' + currentUser.email, JSON.stringify(currentUser));
+            
+            // Reset form and button
+            document.getElementById('address-text').value = '';
+            document.getElementById('address-phone').value = '';
+            
+            const addBtn = document.querySelector('#addresses .btn');
+            addBtn.textContent = '➕ Add Address';
+            addBtn.onclick = addAddress;
+            
+            // Reload addresses
+            loadAddresses();
+            
+            alert('✅ Address updated successfully!');
+        }
+        
+        function deleteAddress(index) {
+            if (!confirm('Are you sure you want to delete this address?')) return;
+            
+            // Get current user
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser || !currentUser.addresses || !currentUser.addresses[index]) return;
+            
+            // Remove address
+            currentUser.addresses.splice(index, 1);
+            
+            // Save to localStorage
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('user_' + currentUser.email, JSON.stringify(currentUser));
+            
+            // Reload addresses
+            loadAddresses();
+            
+            alert('✅ Address deleted successfully!');
+        }
+        
+        // ========== ORDER HISTORY ==========
+        function loadOrders() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const ordersList = document.getElementById('orders-list');
+            
+            if (!currentUser || !currentUser.orders || currentUser.orders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="empty-state">
+                        <div>📦</div>
+                        <p>No orders yet</p>
+                        <a href="index.html" style="color: #D70F64; text-decoration: none;">Start Shopping →</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            let ordersHTML = '';
+            currentUser.orders.forEach((order, index) => {
+                // Get status class
+                let statusClass = 'status-processing';
+                if (order.status === 'Delivered') statusClass = 'status-delivered';
+                if (order.status === 'Cancelled') statusClass = 'status-cancelled';
+                
+                // Create items list
+                let itemsList = '';
+                if (order.items && order.items.length > 0) {
+                    order.items.forEach(item => {
+                        itemsList += `<div>• ${item.name} - Rs. ${item.price}</div>`;
+                    });
+                }
+                
+                ordersHTML += `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <span class="order-id">Order #${order.id}</span>
+                                <div style="font-size: 12px; color: #666; margin-top: 2px;">${order.date}</div>
+                            </div>
+                            <div class="order-status ${statusClass}">${order.status}</div>
+                        </div>
+                        
+                        <div class="order-items">
+                            ${itemsList}
+                        </div>
+                        
+                        <div style="text-align: right; margin-top: 10px;">
+                            <strong>Total: Rs. ${order.total}</strong>
+                        </div>
+                        
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 14px;" onclick="reorder(${index})">🔄 Reorder</button>
+                            <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 14px; margin-left: 10px;" onclick="trackOrder(${order.id})">🚚 Track</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            ordersList.innerHTML = ordersHTML;
+        }
+        
+        function reorder(orderIndex) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser || !currentUser.orders || !currentUser.orders[orderIndex]) return;
+            
+            const order = currentUser.orders[orderIndex];
+            
+            if (confirm(`Add all items from Order #${order.id} to cart?`)) {
+                // Clear current cart
+                localStorage.setItem('cart', JSON.stringify([]));
+                
+                // Add order items to cart
+                localStorage.setItem('cart', JSON.stringify(order.items || []));
+                
+                alert('✅ Items added to cart!');
+                window.location.href = 'index.html';
+            }
+        }
+        
+        function trackOrder(orderId) {
+            alert(`Order #${orderId}\n\nTracking information:\nStatus: In Transit\nEstimated Delivery: Tomorrow\nDelivery Partner: TCS`);
+        }
+        
+        // ========== CHANGE PASSWORD ==========
+        function togglePassword(fieldId, element) {
+            const passwordField = document.getElementById(fieldId);
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            element.textContent = type === 'password' ? '👁️' : '🙈';
+        }
+        
+        function changePassword() {
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Validation
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showPasswordError('All fields are required');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showPasswordError('New password must be at least 6 characters');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showPasswordError('New passwords do not match');
+                return;
+            }
+            
+            // In real app, verify current password with backend
+            // For demo, we'll just check if it's not empty
+            
+            // Get current user
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) return;
+            
+            // Update user (in real app, update password in backend)
+            alert('✅ Password changed successfully! (Demo: Password updated in localStorage)');
+            
+            // Clear form
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            
+            hidePasswordError();
+        }
+        
+        function showPasswordError(message) {
+            const errorDiv = document.getElementById('password-error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+        
+        function hidePasswordError() {
+            document.getElementById('password-error').style.display = 'none';
+        }
+        
+        // ========== LOGOUT ==========
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

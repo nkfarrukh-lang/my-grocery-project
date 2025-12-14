@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - My Grocery Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .logo {
+            color: #D70F64;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .nav-links a {
+            margin-left: 20px;
+            color: #D70F64;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .checkout-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            counter-reset: step;
+        }
+        
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: #ddd;
+            top: 15px;
+            left: 50%;
+            z-index: 1;
+        }
+        
+        .step.active:not(:last-child):after {
+            background: #D70F64;
+        }
+        
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ddd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step.active .step-circle {
+            background: #D70F64;
+        }
+        
+        .step.completed .step-circle {
+            background: #28a745;
+        }
+        
+        .step.completed .step-circle:before {
+            content: '✓';
+        }
+        
+        .checkout-content {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .left-panel {
+            flex: 3;
+        }
+        
+        .right-panel {
+            flex: 2;
+        }
+        
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #D70F64;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .address-card {
+            border: 2px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .address-card:hover {
+            border-color: #D70F64;
+        }
+        
+        .address-card.selected {
+            border-color: #D70F64;
+            background: #fff5f9;
+        }
+        
+        .address-type {
+            background: #D70F64;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .payment-method {
+            border: 2px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover {
+            border-color: #D70F64;
+        }
+        
+        .payment-method.selected {
+            border-color: #D70F64;
+            background: #fff5f9;
+        }
+        
+        .payment-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-name {
+            flex: 2;
+        }
+        
+        .item-qty {
+            flex: 1;
+            text-align: center;
+            font-weight: bold;
+            color: #D70F64;
+        }
+        
+        .item-price {
+            flex: 1;
+            text-align: right;
+            font-weight: bold;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #D70F64;
+            border-top: 2px solid #eee;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            background: #D70F64;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: #b30e56;
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .back-btn {
+            background: none;
+            color: #D70F64;
+            border: 2px solid #D70F64;
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+        
+        .back-btn:hover {
+            background: #fff5f9;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #D70F64;
+            outline: none;
+        }
+        
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .order-success {
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🛒 My Grocery Store</div>
+            <div class="nav-links">
+                <a href="index.html">🏠 Home</a>
+                <a href="profile.html">👤 Profile</a>
+            </div>
+        </div>
+        
+        <!-- Checkout Steps -->
+        <div class="checkout-steps">
+            <div class="step active" id="step1">
+                <div class="step-circle">1</div>
+                <div>Address</div>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-circle">2</div>
+                <div>Payment</div>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-circle">3</div>
+                <div>Review</div>
+            </div>
+            <div class="step" id="step4">
+                <div class="step-circle">4</div>
+                <div>Confirm</div>
+            </div>
+        </div>
+        
+        <!-- Checkout Content -->
+        <div class="checkout-content">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <!-- Step 1: Address Selection -->
+                <div id="step1-content" class="section">
+                    <h2>📍 Delivery Address</h2>
+                    
+                    <div id="addresses-list">
+                        <!-- Addresses will be loaded here -->
+                        <div class="empty-state" style="text-align: center; padding: 30px; color: #666;">
+                            <div style="font-size: 40px; margin-bottom: 10px;">📍</div>
+                            <p>No addresses found</p>
+                            <p><a href="profile.html" style="color: #D70F64;">Add address in your profile</a></p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" onclick="goToStep(2)" id="continue-address">Continue to Payment</button>
+                </div>
+                
+                <!-- Step 2: Payment Method -->
+                <div id="step2-content" class="section hidden">
+                    <h2>💳 Payment Method</h2>
+                    
+                    <div class="payment-method" onclick="selectPayment('cod')">
+                        <div>
+                            <span class="payment-icon">💰</span>
+                            <strong>Cash on Delivery</strong>
+                            <p style="margin: 5px 0 0 35px; color: #666;">Pay when you receive your order</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPayment('credit')">
+                        <div>
+                            <span class="payment-icon">💳</span>
+                            <strong>Credit/Debit Card</strong>
+                            <p style="margin: 5px 0 0 35px; color: #666;">Pay securely with your card</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPayment('jazzcash')">
+                        <div>
+                            <span class="payment-icon">📱</span>
+                            <strong>JazzCash</strong>
+                            <p style="margin: 5px 0 0 35px; color: #666;">Pay via JazzCash mobile account</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPayment('easypaisa')">
+                        <div>
+                            <span class="payment-icon">📱</span>
+                            <strong>EasyPaisa</strong>
+                            <p style="margin: 5px 0 0 35px; color: #666;">Pay via EasyPaisa mobile account</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-secondary back-btn" onclick="goToStep(1)">← Back</button>
+                        <button class="btn" onclick="goToStep(3)" id="continue-payment">Review Order</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Review Order -->
+                <div id="step3-content" class="section hidden">
+                    <h2>📋 Review Your Order</h2>
+                    
+                    <h3>Delivery Address</h3>
+                    <div id="selected-address-display" style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                        <!-- Selected address will appear here -->
+                    </div>
+                    
+                    <h3>Payment Method</h3>
+                    <div id="selected-payment-display" style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                        <!-- Selected payment method will appear here -->
+                    </div>
+                    
+                    <h3>Order Items</h3>
+                    <div id="order-items-display">
+                        <!-- Order items will appear here -->
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-secondary back-btn" onclick="goToStep(2)">← Back</button>
+                        <button class="btn" onclick="placeOrder()" id="place-order-btn">✅ Place Order</button>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Order Confirmation -->
+                <div id="step4-content" class="section hidden">
+                    <div class="order-success">
+                        <div class="success-icon">✅</div>
+                        <h2>🎉 Order Confirmed!</h2>
+                        <p style="font-size: 18px; margin-bottom: 10px;">Thank you for your order!</p>
+                        <p style="color: #666; margin-bottom: 30px;">Your order has been successfully placed.</p>
+                        
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; max-width: 400px; margin: 0 auto 30px;">
+                            <p><strong>Order ID:</strong> <span id="order-id-display"></span></p>
+                            <p><strong>Total Amount:</strong> Rs. <span id="order-total-display"></span></p>
+                            <p><strong>Delivery Address:</strong> <span id="confirmation-address"></span></p>
+                            <p><strong>Payment Method:</strong> <span id="confirmation-payment"></span></p>
+                            <p><strong>Estimated Delivery:</strong> Tomorrow, 4-6 PM</p>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; justify-content: center;">
+                            <button class="btn" onclick="viewOrder()">📦 View Order Details</button>
+                            <button class="btn btn-secondary" onclick="goToHome()">🛒 Continue Shopping</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Panel: Order Summary -->
+            <div class="right-panel">
+                <div class="section">
+                    <h2>🛒 Order Summary</h2>
+                    
+                    <div id="cart-summary">
+                        <!-- Cart items will appear here -->
+                        <div style="text-align: center; padding: 30px; color: #666;">
+                            <div style="font-size: 40px; margin-bottom: 10px;">🛒</div>
+                            <p>Your cart is empty</p>
+                        </div>
+                    </div>
+                    
+                    <div id="summary-details">
+                        <!-- Summary will be calculated here -->
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #eee;">
+                        <a href="index.html" style="color: #D70F64; text-decoration: none; display: block; text-align: center;">
+                            ← Back to shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== GLOBAL VARIABLES ==========
+        let selectedAddress = null;
+        let selectedPayment = null;
+        let cartItems = [];
+        let currentStep = 1;
+        
+        // ========== INITIAL LOAD ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            loadCartItems();
+            loadAddresses();
+            displayCartItems(); // یہ function update کریں
+        });
+        
+        // Check if user is logged in
+        function checkLoginStatus() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                alert("Please login to checkout");
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Check if cart has items
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart.length === 0) {
+                alert("Your cart is empty! Add items first.");
+                window.location.href = 'index.html';
+                return;
+            }
+        }
+        
+        // Load cart items from localStorage WITH QUANTITY
+        function loadCartItems() {
+            cartItems = JSON.parse(localStorage.getItem('cart') || '[]');
+            
+            // Ensure all items have quantity
+            cartItems.forEach(item => {
+                if (!item.quantity) {
+                    item.quantity = 1;
+                }
+            });
+            
+            displayCartItems();
+        }
+        
+        // Display cart items in right panel WITH QUANTITY
+        function displayCartItems() {
+            const cartSummary = document.getElementById('cart-summary');
+            const summaryDetails = document.getElementById('summary-details');
+            
+            if (cartItems.length === 0) {
+                cartSummary.innerHTML = `
+                    <div style="text-align: center; padding: 30px; color: #666;">
+                        <div style="font-size: 40px; margin-bottom: 10px;">🛒</div>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                summaryDetails.innerHTML = '';
+                return;
+            }
+            
+            let itemsHTML = '';
+            let subtotal = 0;
+            
+            cartItems.forEach(item => {
+                const itemQuantity = item.quantity || 1;
+                const itemTotal = item.price * itemQuantity;
+                
+                itemsHTML += `
+                    <div class="cart-item">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-qty">${itemQuantity}</div>
+                        <div class="item-price">Rs. ${itemTotal}</div>
+                    </div>
+                `;
+                subtotal += itemTotal;
+            });
+            
+            cartSummary.innerHTML = itemsHTML;
+            
+            // Calculate summary WITH quantity
+            const deliveryFee = subtotal > 1000 ? 0 : 150;
+            const total = subtotal + deliveryFee;
+            
+            summaryDetails.innerHTML = `
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>Rs. ${subtotal}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee</span>
+                    <span>${deliveryFee === 0 ? 'FREE' : 'Rs. ' + deliveryFee}</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span>Rs. ${total}</span>
+                </div>
+            `;
+            
+            // Store total for later use
+            localStorage.setItem('orderTotal', total);
+        }
+        
+        // ========== ADDRESS MANAGEMENT ==========
+        function loadAddresses() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const addressesList = document.getElementById('addresses-list');
+            
+            if (!currentUser || !currentUser.addresses || currentUser.addresses.length === 0) {
+                addressesList.innerHTML = `
+                    <div style="text-align: center; padding: 30px; color: #666;">
+                        <div style="font-size: 40px; margin-bottom: 10px;">📍</div>
+                        <p>No addresses found</p>
+                        <p><a href="profile.html" style="color: #D70F64;">Add address in your profile</a></p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let addressesHTML = '';
+            currentUser.addresses.forEach((address, index) => {
+                addressesHTML += `
+                    <div class="address-card" onclick="selectAddress(${index})" id="address-${index}">
+                        <span class="address-type">${address.type}</span>
+                        <p><strong>${address.address}</strong></p>
+                        <p>Phone: ${address.phone}</p>
+                    </div>
+                `;
+            });
+            
+            addressesList.innerHTML = addressesHTML;
+        }
+        
+        function selectAddress(index) {
+            // Remove selected class from all addresses
+            document.querySelectorAll('.address-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked address
+            document.getElementById(`address-${index}`).classList.add('selected');
+            
+            // Store selected address
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            selectedAddress = currentUser.addresses[index];
+            
+            // Enable continue button
+            document.getElementById('continue-address').disabled = false;
+        }
+        
+        // ========== PAYMENT METHOD ==========
+        function selectPayment(method) {
+            // Remove selected class from all payment methods
+            document.querySelectorAll('.payment-method').forEach(pm => {
+                pm.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked payment method
+            event.currentTarget.classList.add('selected');
+            
+            // Store selected payment
+            selectedPayment = method;
+            
+            // Enable continue button
+            document.getElementById('continue-payment').disabled = false;
+        }
+        
+        // ========== STEP NAVIGATION ==========
+        function goToStep(step) {
+            // Validate current step before proceeding
+            if (step === 2 && !selectedAddress) {
+                alert("Please select a delivery address");
+                return;
+            }
+            
+            if (step === 3 && !selectedPayment) {
+                alert("Please select a payment method");
+                return;
+            }
+            
+            // Hide all step contents
+            document.querySelectorAll('.left-panel > .section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Remove active class from all steps
+            document.querySelectorAll('.step').forEach(stepEl => {
+                stepEl.classList.remove('active');
+                stepEl.classList.remove('completed');
+            });
+            
+            // Add completed class to previous steps
+            for (let i = 1; i < step; i++) {
+                document.getElementById(`step${i}`).classList.add('completed');
+            }
+            
+            // Add active class to current step
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            // Show current step content
+            document.getElementById(`step${step}-content`).classList.remove('hidden');
+            
+            // Update review section if going to step 3
+            if (step === 3) {
+                updateReviewSection();
+            }
+            
+            currentStep = step;
+        }
+        
+        // ========== REVIEW SECTION WITH QUANTITY ==========
+        function updateReviewSection() {
+            // Update selected address display
+            if (selectedAddress) {
+                document.getElementById('selected-address-display').innerHTML = `
+                    <strong>${selectedAddress.type}</strong><br>
+                    ${selectedAddress.address}<br>
+                    Phone: ${selectedAddress.phone}
+                `;
+            }
+            
+            // Update selected payment display
+            if (selectedPayment) {
+                let paymentText = '';
+                switch(selectedPayment) {
+                    case 'cod':
+                        paymentText = '💰 Cash on Delivery';
+                        break;
+                    case 'credit':
+                        paymentText = '💳 Credit/Debit Card';
+                        break;
+                    case 'jazzcash':
+                        paymentText = '📱 JazzCash';
+                        break;
+                    case 'easypaisa':
+                        paymentText = '📱 EasyPaisa';
+                        break;
+                }
+                document.getElementById('selected-payment-display').innerHTML = paymentText;
+            }
+            
+            // Update order items display WITH QUANTITY
+            let itemsHTML = '';
+            let subtotal = 0;
+            
+            cartItems.forEach(item => {
+                const itemQuantity = item.quantity || 1;
+                const itemTotal = item.price * itemQuantity;
+                
+                itemsHTML += `
+                    <div class="cart-item">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-qty">${itemQuantity}</div>
+                        <div class="item-price">Rs. ${itemTotal}</div>
+                    </div>
+                `;
+                subtotal += itemTotal;
+            });
+            
+            const deliveryFee = subtotal > 1000 ? 0 : 150;
+            const total = subtotal + deliveryFee;
+            
+            itemsHTML += `
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #eee;">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>Rs. ${subtotal}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <span>${deliveryFee === 0 ? 'FREE' : 'Rs. ' + deliveryFee}</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span>Rs. ${total}</span>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('order-items-display').innerHTML = itemsHTML;
+        }
+        
+        // ========== PLACE ORDER WITH QUANTITY ==========
+        function placeOrder() {
+            if (!selectedAddress || !selectedPayment) {
+                alert("Please complete all steps before placing order");
+                return;
+            }
+            
+            // Get current user
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) return;
+            
+            // Create order object WITH QUANTITY
+            const order = {
+                id: 'ORD' + Date.now(),
+                date: new Date().toLocaleString(),
+                items: [...cartItems], // Quantity included
+                address: selectedAddress,
+                payment: selectedPayment,
+                total: localStorage.getItem('orderTotal'),
+                status: 'Processing'
+            };
+            
+            // Add order to user's order history
+            currentUser.orders = currentUser.orders || [];
+            currentUser.orders.unshift(order);
+            
+            // Save updated user data
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('user_' + currentUser.email, JSON.stringify(currentUser));
+            
+            // Clear cart
+            localStorage.removeItem('cart');
+            localStorage.removeItem('orderTotal');
+            
+            // Update confirmation page
+            document.getElementById('order-id-display').textContent = order.id;
+            document.getElementById('order-total-display').textContent = order.total;
+            document.getElementById('confirmation-address').textContent = order.address.address;
+            document.getElementById('confirmation-payment').textContent = 
+                selectedPayment === 'cod' ? 'Cash on Delivery' : 
+                selectedPayment === 'credit' ? 'Credit/Debit Card' :
+                selectedPayment === 'jazzcash' ? 'JazzCash' : 'EasyPaisa';
+            
+            // Go to confirmation step
+            goToStep(4);
+        }
+        
+        // ========== POST-ORDER FUNCTIONS ==========
+        function viewOrder() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser && currentUser.orders && currentUser.orders.length > 0) {
+                window.location.href = 'profile.html';
+            } else {
+                alert("No order found");
+            }
+        }
+        
+        function goToHome() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

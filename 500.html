@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - Server Error | My Grocery Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #f5f5f5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .error-container {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.1);
+        }
+        
+        .error-icon {
+            font-size: 120px;
+            color: #dc3545;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        h1 {
+            color: #dc3545;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+        
+        .error-message {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .error-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #666;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .error-code {
+            background: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .status-updates {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .status-updates h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: #856404;
+        }
+        
+        .status-item .icon {
+            font-size: 20px;
+        }
+        
+        .status-item.online {
+            color: #28a745;
+        }
+        
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #D70F64;
+            text-decoration: none;
+        }
+        
+        .logo:hover {
+            text-decoration: none;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .technical-details {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .technical-details summary {
+            cursor: pointer;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .technical-details pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 12px;
+            text-align: left;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .error-container {
+                padding: 20px;
+            }
+            
+            .error-icon {
+                font-size: 80px;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .logo {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <a href="index.html" class="logo">
+        <i class="fas fa-shopping-cart"></i> My Grocery Store
+    </a>
+    
+    <div class="error-container">
+        <div class="error-icon">
+            <i class="fas fa-server"></i>
+        </div>
+        
+        <h1>500</h1>
+        <h2>Internal Server Error</h2>
+        
+        <div class="error-message">
+            Something went wrong on our end. Our team has been notified and is working to fix the issue.
+        </div>
+        
+        <div class="error-code">
+            Error Code: 500_INTERNAL_SERVER_ERROR
+        </div>
+        
+        <div class="status-updates">
+            <h3><i class="fas fa-info-circle"></i> System Status</h3>
+            <div class="status-item online">
+                <span class="icon">✅</span>
+                <span>Website: <strong>Experiencing Issues</strong></span>
+            </div>
+            <div class="status-item online">
+                <span class="icon">✅</span>
+                <span>Database: <strong>Online</strong></span>
+            </div>
+            <div class="status-item">
+                <span class="icon">⚠️</span>
+                <span>Payment System: <strong>Checking</strong></span>
+            </div>
+            <div class="status-item online">
+                <span class="icon">✅</span>
+                <span>Support Team: <strong>Activated</strong></span>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button onclick="location.reload()" class="btn btn-primary">
+                <i class="fas fa-redo"></i> Try Again
+            </button>
+            
+            <a href="index.html" class="btn btn-success">
+                <i class="fas fa-home"></i> Go to Homepage
+            </a>
+            
+            <button onclick="contactSupport()" class="btn btn-secondary">
+                <i class="fas fa-headset"></i> Emergency Support
+            </button>
+        </div>
+        
+        <div class="error-details">
+            <p><strong>Error Details:</strong></p>
+            <p>Timestamp: <span id="timestamp">Loading...</span></p>
+            <p>Request ID: <span id="request-id">Loading...</span></p>
+            <p>Service: Web Application Frontend</p>
+            <p>Severity: High</p>
+        </div>
+        
+        <div class="technical-details">
+            <summary>Technical Details (For Support Team)</summary>
+            <pre id="tech-details">
+// Error Log
+Error 500: Internal Server Error
+Location: Main Application Handler
+Time: <span id="error-time">Loading...</span>
+Session: User session maintained
+Cache: Cleared
+Database: Connection stable
+API: Response timeout
+Action: Team notified, investigating...
+            </pre>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>My Grocery Store &copy; 2024 • Technical Support: support@mygrocerystore.com</p>
+    </div>
+
+    <script>
+        // Generate random request ID
+        function generateRequestId() {
+            return 'REQ_' + Math.random().toString(36).substr(2, 9).toUpperCase();
+        }
+        
+        // Set timestamp and request ID
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const timestamp = now.toLocaleString();
+            
+            document.getElementById('timestamp').textContent = timestamp;
+            document.getElementById('error-time').textContent = timestamp;
+            
+            const requestId = generateRequestId();
+            document.getElementById('request-id').textContent = requestId;
+            
+            // Save error log
+            const errorLog = {
+                code: 500,
+                timestamp: timestamp,
+                requestId: requestId,
+                userAgent: navigator.userAgent,
+                url: window.location.href
+            };
+            
+            localStorage.setItem('last_error', JSON.stringify(errorLog));
+            
+            // Auto-retry after 30 seconds
+            setTimeout(() => {
+                console.log('Auto-retrying connection...');
+                document.querySelector('.btn-primary').click();
+            }, 30000);
+        });
+        
+        // Contact support function
+        function contactSupport() {
+            const requestId = document.getElementById('request-id').textContent;
+            alert(`🚨 EMERGENCY SUPPORT\n\nPlease contact our support team immediately:\n\n📧 Email: emergency@mygrocerystore.com\n📞 Phone: +92 300 1234567 (24/7)\n\nReference ID: ${requestId}\n\nOur team will respond within 15 minutes.`);
+        }
+        
+        // Check connection status
+        async function checkConnection() {
+            try {
+                const response = await fetch('index.html', { method: 'HEAD' });
+                if (response.ok) {
+                    // If connection is restored, offer to redirect
+                    if (confirm('Connection restored! Would you like to go to the homepage?')) {
+                        window.location.href = 'index.html';
+                    }
+                }
+            } catch (error) {
+                console.log('Still experiencing issues...');
+            }
+        }
+        
+        // Check connection every 10 seconds
+        setInterval(checkConnection, 10000);
+        
+        // Add automatic diagnostics
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check localStorage
+            const lsAvailable = (() => {
+                try {
+                    localStorage.setItem('test', 'test');
+                    localStorage.removeItem('test');
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            })();
+            
+            // Update tech details
+            const techDetails = document.getElementById('tech-details');
+            techDetails.innerHTML += `
+Browser: ${navigator.userAgent.split(') ')[0].split('(')[1]}
+LocalStorage: ${lsAvailable ? 'Available' : 'Not Available'}
+Cookies: ${navigator.cookieEnabled ? 'Enabled' : 'Disabled'}
+Online: ${navigator.onLine ? 'Yes' : 'No'}
+Screen: ${screen.width}x${screen.height}
+            `;
+        });
+    </script>
+</body>
+</html>

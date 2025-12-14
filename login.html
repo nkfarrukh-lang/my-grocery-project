@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - My Grocery Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        .logo {
+            color: #D70F64;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .tab.active {
+            color: #D70F64;
+            border-bottom: 3px solid #D70F64;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            border-color: #D70F64;
+            outline: none;
+        }
+        .login-btn {
+            background: #D70F64;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .login-btn:hover {
+            background: #b30e56;
+        }
+        .guest-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        .back-to-store {
+            margin-top: 20px;
+        }
+        .back-to-store a {
+            color: #D70F64;
+            text-decoration: none;
+        }
+        .password-container {
+            position: relative;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+            font-size: 18px;
+        }
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        .remember-me input {
+            width: auto;
+            margin-right: 8px;
+        }
+        .forgot-password {
+            color: #D70F64;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">🛒 My Grocery Store</div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showLogin()">Login</div>
+            <div class="tab" onclick="showRegister()">Register</div>
+        </div>
+        
+        <!-- Login Form -->
+        <div id="login-form">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="login-email" placeholder="Enter your email">
+                <div class="error" id="login-email-error">Please enter valid email</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <div class="password-container">
+                    <input type="password" id="login-password" placeholder="Enter password">
+                    <span class="toggle-password" onclick="togglePassword('login-password', this)">👁️</span>
+                </div>
+                <div class="error" id="login-password-error">Password is required</div>
+            </div>
+            
+            <div class="remember-forgot">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember-me">
+                    <label for="remember-me" style="margin: 0; font-weight: normal;">Remember Me</label>
+                </div>
+                <a href="#" class="forgot-password" onclick="forgotPassword()">Forgot Password?</a>
+            </div>
+            
+            <button class="login-btn" onclick="login()">Login</button>
+        </div>
+        
+        <!-- Register Form -->
+        <div id="register-form" style="display: none;">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="register-name" placeholder="Enter your full name">
+                <div class="error" id="register-name-error">Name is required</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="register-email" placeholder="Enter your email">
+                <div class="error" id="register-email-error">Please enter valid email</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="register-phone" placeholder="03001234567">
+                <div class="error" id="register-phone-error">Valid phone number required</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <div class="password-container">
+                    <input type="password" id="register-password" placeholder="Create password (min 6 chars)">
+                    <span class="toggle-password" onclick="togglePassword('register-password', this)">👁️</span>
+                </div>
+                <div class="error" id="register-password-error">Minimum 6 characters required</div>
+            </div>
+            
+            <button class="login-btn" onclick="register()">Create Account</button>
+        </div>
+        
+        <button class="guest-btn" onclick="continueAsGuest()">Continue as Guest</button>
+        
+        <div class="back-to-store">
+            <a href="index.html">← Back to Store</a>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function showLogin() {
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('register-form').style.display = 'none';
+            document.querySelectorAll('.tab')[0].classList.add('active');
+            document.querySelectorAll('.tab')[1].classList.remove('active');
+        }
+        
+        function showRegister() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+            document.querySelectorAll('.tab')[0].classList.remove('active');
+            document.querySelectorAll('.tab')[1].classList.add('active');
+        }
+        
+        // Toggle password visibility
+        function togglePassword(fieldId, element) {
+            const passwordField = document.getElementById(fieldId);
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            element.textContent = type === 'password' ? '👁️' : '🙈';
+        }
+        
+        // Validation function
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+        
+        function validatePhone(phone) {
+            return /^03\d{9}$/.test(phone);
+        }
+        
+        // Hide all errors
+        function hideAllErrors() {
+            document.querySelectorAll('.error').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+        
+        // Remember Me functionality
+        function setRememberMe(email) {
+            const rememberMe = document.getElementById('remember-me');
+            if (rememberMe && rememberMe.checked) {
+                localStorage.setItem('rememberedEmail', email);
+            } else {
+                localStorage.removeItem('rememberedEmail');
+            }
+        }
+        
+        // Forgot Password
+        function forgotPassword() {
+            const email = prompt("Please enter your email to reset password:");
+            if (email && validateEmail(email)) {
+                // In real app, send reset email
+                alert(`Password reset link sent to ${email} (simulated)`);
+                
+                // Simulate storing reset token
+                const resetToken = Math.random().toString(36).substr(2, 10);
+                localStorage.setItem('resetToken_' + email, resetToken);
+                
+                // For demo, show reset link
+                setTimeout(() => {
+                    const resetConfirm = confirm(`Demo: Your reset link is: ${window.location.origin}/reset.html?token=${resetToken}\n\nClick OK to go to reset page (simulated)`);
+                    if (resetConfirm) {
+                        alert("Redirecting to reset page... (simulated)");
+                        // In real app: window.location.href = 'reset-password.html';
+                    }
+                }, 500);
+            } else {
+                alert("Please enter a valid email address.");
+            }
+        }
+        
+        // Login function
+        function login() {
+            hideAllErrors();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            let valid = true;
+            
+            if (!validateEmail(email)) {
+                document.getElementById('login-email-error').style.display = 'block';
+                valid = false;
+            }
+            
+            if (password.length < 6) {
+                document.getElementById('login-password-error').style.display = 'block';
+                valid = false;
+            }
+            
+            if (valid) {
+                // Set remember me
+                setRememberMe(email);
+                
+                // Check if user exists (for demo)
+                const userKey = 'user_' + email;
+                const savedUser = localStorage.getItem(userKey);
+                
+                if (savedUser) {
+                    const user = JSON.parse(savedUser);
+                    
+                    // In real app, verify password from backend
+                    // For demo, we'll just check if password is not empty
+                    if (password.length >= 6) {
+                        localStorage.setItem('currentUser', JSON.stringify(user));
+                        alert('Login successful! Welcome back.');
+                        window.location.href = 'index.html';
+                    } else {
+                        alert('Incorrect password. Try "password123" for demo.');
+                    }
+                } else {
+                    // Auto-create user for demo
+                    const user = {
+                        name: email.split('@')[0],
+                        email: email,
+                        phone: '03001234567',
+                        addresses: [
+                            {
+                                id: 1,
+                                type: 'Home',
+                                address: 'House #123, Street #45, Karachi',
+                                phone: '03001234567'
+                            }
+                        ],
+                        orders: [] // Empty order history for new user
+                    };
+                    
+                    localStorage.setItem(userKey, JSON.stringify(user));
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    alert('New account created! Welcome to My Grocery Store.');
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+        
+        // Register function
+        function register() {
+            hideAllErrors();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const phone = document.getElementById('register-phone').value;
+            const password = document.getElementById('register-password').value;
+            let valid = true;
+            // Auto-create admin user for demo
+		if (email === 'admin@example.com') {
+    		user.role = 'admin';
+		}
+            if (name.trim().length < 3) {
+                document.getElementById('register-name-error').style.display = 'block';
+                valid = false;
+            }
+            
+            if (!validateEmail(email)) {
+                document.getElementById('register-email-error').style.display = 'block';
+                valid = false;
+            }
+            
+            if (!validatePhone(phone)) {
+                document.getElementById('register-phone-error').style.display = 'block';
+                valid = false;
+            }
+            
+            if (password.length < 6) {
+                document.getElementById('register-password-error').style.display = 'block';
+                valid = false;
+            }
+            
+            if (valid) {
+                // Save user data (simulated)
+                const user = {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    addresses: [
+                        {
+                            id: 1,
+                            type: 'Home',
+                            address: 'House #123, Street #45, Karachi',
+                            phone: phone
+                        }
+                    ],
+                    orders: [] // Empty order history for new user
+                };
+                
+                // Save to localStorage
+                localStorage.setItem('user_' + email, JSON.stringify(user));
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                alert('Account created successfully! Welcome to My Grocery Store.');
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Continue as guest
+        function continueAsGuest() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        // Check if user is already logged in AND auto-fill remembered email
+        window.onload = function() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                window.location.href = 'index.html';
+            }
+            
+            // Auto-fill remembered email
+            const rememberedEmail = localStorage.getItem('rememberedEmail');
+            if (rememberedEmail) {
+                document.getElementById('login-email').value = rememberedEmail;
+                document.getElementById('remember-me').checked = true;
+            }
+        };
+    </script>
+</body>
+</html>

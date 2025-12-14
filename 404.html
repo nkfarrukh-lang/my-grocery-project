@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | My Grocery Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff5f9 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .error-container {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(215, 15, 100, 0.1);
+            border: 1px solid rgba(215, 15, 100, 0.1);
+        }
+        
+        .error-icon {
+            font-size: 120px;
+            color: #D70F64;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        h1 {
+            color: #D70F64;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+        
+        .error-message {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .error-code {
+            background: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+            color: #D70F64;
+            font-weight: bold;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: #D70F64;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #b30e56;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: white;
+            color: #D70F64;
+            border: 2px solid #D70F64;
+        }
+        
+        .btn-outline:hover {
+            background: #fff5f9;
+        }
+        
+        .search-box {
+            margin-top: 30px;
+            width: 100%;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #D70F64;
+        }
+        
+        .help-links {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .help-links a {
+            color: #D70F64;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .help-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #D70F64;
+            text-decoration: none;
+        }
+        
+        .logo:hover {
+            text-decoration: none;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .error-container {
+                padding: 20px;
+            }
+            
+            .error-icon {
+                font-size: 80px;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .logo {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <a href="index.html" class="logo">
+        <i class="fas fa-shopping-cart"></i> My Grocery Store
+    </a>
+    
+    <div class="error-container">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        
+        <h1>404</h1>
+        <h2>Page Not Found</h2>
+        
+        <div class="error-message">
+            Oops! It looks like the page you're looking for doesn't exist or has been moved.
+        </div>
+        
+        <div class="error-code">
+            Error Code: 404_NOT_FOUND
+        </div>
+        
+        <div class="action-buttons">
+            <a href="index.html" class="btn btn-primary">
+                <i class="fas fa-home"></i> Go to Homepage
+            </a>
+            
+            <a href="javascript:history.back()" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Go Back
+            </a>
+            
+            <button onclick="contactSupport()" class="btn btn-outline">
+                <i class="fas fa-headset"></i> Contact Support
+            </button>
+        </div>
+        
+        <div class="search-box">
+            <p style="margin-bottom: 15px; color: #666;">Try searching for what you need:</p>
+            <input type="text" id="search-error" placeholder="Search for products (e.g., milk, bread, eggs)">
+            <button class="btn btn-primary" onclick="searchFromError()" style="width: 100%;">
+                <i class="fas fa-search"></i> Search Products
+            </button>
+        </div>
+        
+        <div class="help-links">
+            <p style="color: #666; margin-bottom: 10px;">You might be looking for:</p>
+            <a href="index.html">Home</a> •
+            <a href="login.html">Login</a> •
+            <a href="profile.html">Profile</a> •
+            <a href="admin.html">Admin</a> •
+            <a href="checkout.html">Checkout</a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>My Grocery Store &copy; 2024 • Your favorite online grocery store</p>
+    </div>
+
+    <script>
+        // Search function for error page
+        function searchFromError() {
+            const searchTerm = document.getElementById('search-error').value;
+            if (searchTerm.trim()) {
+                localStorage.setItem('search_query', searchTerm);
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Contact support function
+        function contactSupport() {
+            alert("Contact our support team:\n\n📧 Email: support@mygrocerystore.com\n📞 Phone: +92 300 1234567\n\nWe'll help you within 24 hours!");
+        }
+        
+        // Auto-focus on search input
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('search-error').focus();
+            
+            // Check for saved search query
+            const savedQuery = localStorage.getItem('search_query');
+            if (savedQuery) {
+                document.getElementById('search-error').value = savedQuery;
+            }
+        });
+        
+        // Enter key to search
+        document.getElementById('search-error').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchFromError();
+            }
+        });
+        
+        // Add some random helpful messages
+        const messages = [
+            "Don't worry, even the best grocery shoppers get lost sometimes!",
+            "Looks like this aisle is empty. Let's find what you're looking for!",
+            "This page must be out of stock. Try our homepage instead!",
+            "404: This page wasn't found in our inventory!"
+        ];
+        
+        // Display random message
+        document.addEventListener('DOMContentLoaded', function() {
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            const messageElement = document.createElement('p');
+            messageElement.style.cssText = 'color: #666; font-style: italic; margin-top: 10px;';
+            messageElement.textContent = randomMessage;
+            document.querySelector('.error-message').appendChild(messageElement);
+        });
+    </script>
+</body>
+</html>

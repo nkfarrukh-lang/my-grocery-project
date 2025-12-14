@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>403 - Access Denied | My Grocery Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .error-container {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(108, 117, 125, 0.1);
+            border: 1px solid rgba(108, 117, 125, 0.1);
+        }
+        
+        .error-icon {
+            font-size: 120px;
+            color: #6c757d;
+            margin-bottom: 30px;
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        h1 {
+            color: #6c757d;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+        
+        .error-message {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .error-code {
+            background: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+            color: #6c757d;
+            font-weight: bold;
+        }
+        
+        .access-required {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .access-required h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .permission-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .permission-list li {
+            padding: 8px 0;
+            color: #856404;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .permission-list li .icon {
+            font-size: 20px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: #D70F64;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #b30e56;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: white;
+            color: #D70F64;
+            border: 2px solid #D70F64;
+        }
+        
+        .btn-outline:hover {
+            background: #fff5f9;
+        }
+        
+        .login-form {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .login-form h3 {
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #D70F64;
+        }
+        
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #D70F64;
+            text-decoration: none;
+        }
+        
+        .logo:hover {
+            text-decoration: none;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .error-container {
+                padding: 20px;
+            }
+            
+            .error-icon {
+                font-size: 80px;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .logo {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <a href="index.html" class="logo">
+        <i class="fas fa-shopping-cart"></i> My Grocery Store
+    </a>
+    
+    <div class="error-container">
+        <div class="error-icon">
+            <i class="fas fa-ban"></i>
+        </div>
+        
+        <h1>403</h1>
+        <h2>Access Denied</h2>
+        
+        <div class="error-message">
+            You don't have permission to access this page. This area requires special authorization.
+        </div>
+        
+        <div class="error-code">
+            Error Code: 403_FORBIDDEN
+        </div>
+        
+        <div class="access-required">
+            <h3><i class="fas fa-shield-alt"></i> Required Permissions</h3>
+            <ul class="permission-list">
+                <li>
+                    <span class="icon">🔒</span>
+                    <span>Valid User Account</span>
+                </li>
+                <li>
+                    <span class="icon">👑</span>
+                    <span>Administrator Role (for Admin Panel)</span>
+                </li>
+                <li>
+                    <span class="icon">✅</span>
+                    <span>Verified Email Address</span>
+                </li>
+                <li>
+                    <span class="icon">🔑</span>
+                    <span>Proper Authentication Token</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="index.html" class="btn btn-primary">
+                <i class="fas fa-home"></i> Go to Homepage
+            </a>
+            
+            <a href="login.html" class="btn btn-outline">
+                <i class="fas fa-sign-in-alt"></i> Login to Continue
+            </a>
+            
+            <a href="javascript:history.back()" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Go Back
+            </a>
+        </div>
+        
+        <div class="login-form">
+            <h3>Quick Login (For Testing)</h3>
+            <div class="form-group">
+                <label>Demo Admin Account</label>
+                <input type="text" value="admin@example.com" readonly onclick="this.select()">
+            </div>
+            <div class="form-group">
+                <label>Demo User Account</label>
+                <input type="text" value="user@example.com" readonly onclick="this.select()">
+            </div>
+            <p style="text-align: center; color: #666; font-size: 14px; margin-top: 10px;">
+                Password for both: <strong>password123</strong>
+            </p>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="window.location.href='login.html'">
+                <i class="fas fa-sign-in-alt"></i> Go to Login Page
+            </button>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>My Grocery Store &copy; 2024 • Security protected by advanced authentication system</p>
+    </div>
+
+    <script>
+        // Check current user status
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            
+            if (currentUser) {
+                try {
+                    const user = JSON.parse(currentUser);
+                    const userInfo = document.createElement('div');
+                    userInfo.style.cssText = 'background: #e7f3ff; padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: left;';
+                    userInfo.innerHTML = `
+                        <h4 style="color: #004085; margin-bottom: 10px;"><i class="fas fa-user"></i> Current User</h4>
+                        <p><strong>Name:</strong> ${user.name}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>Role:</strong> ${user.role || 'Regular User'}</p>
+                        <p style="color: #dc3545; margin-top: 10px; font-weight: bold;">
+                            <i class="fas fa-exclamation-circle"></i> 
+                            Insufficient permissions for this page
+                        </p>
+                    `;
+                    
+                    document.querySelector('.access-required').parentNode.insertBefore(userInfo, document.querySelector('.access-required'));
+                    
+                    // Add logout button
+                    const logoutBtn = document.createElement('button');
+                    logoutBtn.className = 'btn btn-outline';
+                    logoutBtn.style.background = '#dc3545';
+                    logoutBtn.style.color = 'white';
+                    logoutBtn.style.border = 'none';
+                    logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout & Try Again';
+                    logoutBtn.onclick = function() {
+                        localStorage.removeItem('currentUser');
+                        location.reload();
+                    };
+                    
+                    document.querySelector('.action-buttons').appendChild(logoutBtn);
+                    
+                } catch (e) {
+                    console.error('Error parsing user data:', e);
+                }
+            }
+        });
+        
+        // Auto-redirect if user is admin
+        function checkAdminAccess() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                try {
+                    const user = JSON.parse(currentUser);
+                    if (user.email === 'admin@example.com') {
+                        setTimeout(() => {
+                            if (confirm('You have admin privileges. Would you like to go to the admin panel?')) {
+                                window.location.href = 'admin.html';
+                            }
+                        }, 1000);
+                    }
+                } catch (e) {
+                    console.error('Error checking admin access:', e);
+                }
+            }
+        }
+        
+        // Call after page loads
+        setTimeout(checkAdminAccess, 2000);
+        
+        // Security tip
+        const securityTips = [
+            "Always logout from shared devices",
+            "Use strong passwords for your account",
+            "Enable two-factor authentication if available",
+            "Don't share your login credentials",
+            "Regularly update your password"
+        ];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const randomTip = securityTips[Math.floor(Math.random() * securityTips.length)];
+            const tipElement = document.createElement('div');
+            tipElement.style.cssText = 'background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin-top: 20px; border-left: 4px solid #28a745;';
+            tipElement.innerHTML = `<strong><i class="fas fa-lightbulb"></i> Security Tip:</strong> ${randomTip}`;
+            document.querySelector('.footer').parentNode.insertBefore(tipElement, document.querySelector('.footer'));
+        });
+    </script>
+</body>
+</html>
